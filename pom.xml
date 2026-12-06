@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.3</version>
+        <version>3.5.16</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.byteworksinc</groupId>
@@ -28,9 +28,11 @@
     </scm>
     <properties>
         <java.version>22</java.version>
-        <spring-cloud.version>2023.0.3</spring-cloud.version>
+        <spring-cloud.version>2025.0.3</spring-cloud.version>
         <testcontainers.version>1.18.0</testcontainers.version>
         <commons-csv>1.11.0</commons-csv>
+        <rewrite.version>6.28.1</rewrite.version>
+        <rewrite.spring.version>6.25.0</rewrite.spring.version>
     </properties>
     <dependencies>
         <dependency>
@@ -113,6 +115,28 @@
                         </exclude>
                     </excludes>
                 </configuration>
+            </plugin>
+            <!--
+              OpenRewrite keeps Spring Boot current.
+              Preview: mvn rewrite:dryRun
+              Apply:    mvn rewrite:run
+            -->
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <version>${rewrite.version}</version>
+                <configuration>
+                    <activeRecipes>
+                        <recipe>org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5</recipe>
+                    </activeRecipes>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.openrewrite.recipe</groupId>
+                        <artifactId>rewrite-spring</artifactId>
+                        <version>${rewrite.spring.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
         </plugins>
     </build>
